@@ -2,7 +2,7 @@
  * Site header
  */
 .site-header {
-    border-top: 5px solid $grey-color-dark;
+    // border-top: 5px solid $grey-color-dark;
     border-bottom: 1px solid $grey-color-light;
     min-height: 56px;
 
@@ -12,12 +12,16 @@
 
 .site-title {
     font-size: 26px;
-    font-weight: 300;
+    font-weight: 400;
     line-height: 56px;
     letter-spacing: -1px;
     margin-bottom: 0;
     float: left;
+    //transition: 1s all ease;
 
+    &:hover {
+        text-decoration: none;
+    }
     &,
     &:visited {
         color: $grey-color-dark;
@@ -181,10 +185,17 @@
 
     > li {
         margin-bottom: $spacing-unit;
+        > h2 {
+            margin-bottom: 0;
+        }
+        > .post-meta {
+            margin-bottom: $spacing-unit/2;
+        }
     }
 }
 
 .post-meta {
+    display: block;
     font-size: $small-font-size;
     color: $grey-color;
 }
