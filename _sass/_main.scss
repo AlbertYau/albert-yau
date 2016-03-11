@@ -5,3 +5,12 @@
 		margin-top: 2px;
 	}
 }
+.icon--email {
+	margin-right: 4px;
+}
+::selection {
+  background: #FFE082; /* WebKit/Blink Browsers */
+}
+::-moz-selection {
+  background: #FFE082; /* Gecko Browsers */
+}
