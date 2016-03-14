@@ -2,8 +2,40 @@
 
 ---
 #skills {
-	.skills-col {
+	> .skills-col {
 	    float: left;
-	    width: 50%;
+	    width: 32%;
+			+ .skills-col { 
+				margin-left: 10px;
+			}
+			> h3 {
+				margin: 0;
+			}
+			> dl {
+				margin-bottom: 10px;
+			}
 	}
+	.dot {
+		display: inline-block;
+    width: 9%;
+    height: 20px;
+    max-width: 25px;
+    margin-right: 1%;
+    background-color: lighten(#828282, 30%);
+    &.on {
+    	background-color: lighten(#1756a9, 20%);
+    }
+	}
+}
+
+@media screen and (max-width: 600px) {
+    #skills {
+	    > .skills-col {
+        float: none;
+        width: 100%;
+				+ .skills-col { margin: 0; }
+			}
+	    .dot {
+	    }
+  }
 }
