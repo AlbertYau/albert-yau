@@ -2,40 +2,56 @@
 
 ---
 #skills {
+	margin-bottom: 10px;
+	&:after {
+		content: " ";
+		display: block; 
+		height: 0; 
+		clear: both;
+	}
 	> .skills-col {
 	    float: left;
 	    width: 32%;
 			+ .skills-col { 
-				margin-left: 10px;
+				margin-left: 11px;
 			}
-			> h3 {
-				margin: 0;
-			}
-			> dl {
-				margin-bottom: 10px;
+			> .skill {
+				> h4 {
+					margin: 0;
+				}
+				> dl {
+					> dt {
+						font-size: 14px;
+					}
+					> dd {
+						margin-bottom: 5px;
+						line-height: 10px;
+					}
+				}
 			}
 	}
 	.dot {
 		display: inline-block;
     width: 9%;
-    height: 20px;
-    max-width: 25px;
-    margin-right: 1%;
+    height: 10px;
+    //max-width: 25px;
+    margin-right: 1px;
     background-color: lighten(#828282, 30%);
     &.on {
+    	transition: background-color 1s;
     	background-color: lighten(#1756a9, 20%);
     }
 	}
 }
 
 @media screen and (max-width: 600px) {
-    #skills {
-	    > .skills-col {
-        float: none;
-        width: 100%;
-				+ .skills-col { margin: 0; }
-			}
-	    .dot {
-	    }
+  #skills {
+    > .skills-col {
+      float: none;
+      width: 100%;
+			+ .skills-col { margin: 0; }
+		}
+    .dot {
+    }
   }
 }

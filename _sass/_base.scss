@@ -129,14 +129,15 @@ blockquote {
  */
 pre,
 code {
-    font-size: 15px;
+    font-size: 14px;
     border: 1px solid $grey-color-light;
-    border-radius: 3px;
+    border-radius: 5px;
     background-color: #eef;
 }
 
 code {
     padding: 1px 5px;
+    font-family: 'Droid Sans Mono';
 }
 
 pre {
