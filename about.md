@@ -12,7 +12,7 @@ I'm a web developer, experienced in the spheres of publishing and advertising. I
 
 Right now I'm building apps, producing rich media, and working on other cool projects at [Candyspace](http://candyspace.com), focused on cross-screen and out-of-home experiences. I do a lot of animation, optimization, and some QA.
 
-Skill bars aren't all that useful, but I like their look. So here's some things I've worked with recently, ranked by how comfortable I feel with them (`0 dots=fish out of water`, `10 dots=cat on couch`) rather than by vague "skill completion percentage".
+Skill bars aren't all that useful, but I like their look. So here's some things I've worked with recently, ranked by how comfortable I feel with them (`0 dots=fish out of water`, `10 dots=cat on couch`) rather than something as vague as "skill completion".
 
 <div id="skills">	
 	<div class="skills-col skills-col-1">
@@ -119,5 +119,5 @@ Skill bars aren't all that useful, but I like their look. So here's some things 
 	</div>
 </div>
 
-When I'm not coding, you'll likely find me moving around outside or playing piano. Thanks for reading!
+When I'm not coding or fiddling with phones, you'll likely find me moving around outside or playing piano. Thanks for reading!
 

@@ -4,7 +4,11 @@ title: Projects
 permalink: /projects/
 ---
 
-This is the base Jekyll theme. You can find out more info about customizing your Jekyll theme, as well as basic Jekyll usage documentation at [jekyllrb.com](http://jekyllrb.com/)
+Here are some of my side projects.
 
-http://albertyau.github.io/geometro/
-https://apps.getpebble.com/en_US/application/55d648c40d8e1dee2800003b?query=classy%2520colors&section=watchfaces
+[Classy Colors](https://apps.getpebble.com/en_US/application/55d648c40d8e1dee2800003b?query=classy%2520colors&section=watchfaces):
+I made this Pebble Time watchface, mostly for personal use. [Source](https://github.com/AlbertYau/pebble-classy-colors) and [config source](https://github.com/AlbertYau/pebble-classy-colors-config).
+
+[Geometro](http://albertyau.github.io/geometro/):
+Random shape generator with Processing.js.
+
