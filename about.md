@@ -53,7 +53,7 @@ Skill bars aren't all that useful, but I like their look. So here's some things 
 		<div class="skill">
 			<h4>Languages</h4>
 			<dl>
-				<dt data-score="8">Javascript</dt>
+				<dt data-score="9">Javascript</dt>
 				<dd></dd>
 				<dt data-score="5">PHP</dt>
 				<dd></dd>
@@ -95,13 +95,13 @@ Skill bars aren't all that useful, but I like their look. So here's some things 
 				<dd></dd>
 				<dt data-score="8">Amazon Route 53</dt>
 				<dd></dd>
-				<dt data-score="4">Amazon EC2</dt>
+				<dt data-score="6">Amazon EC2</dt>
 				<dd></dd>
-				<dt data-score="7">Heroku</dt>
+				<dt data-score="5">Heroku</dt>
 				<dd></dd>
 				<dt data-score="7">Atlassian JIRA</dt>
 				<dd></dd>
-				<dt data-score="5">BrowserStack</dt>
+				<dt data-score="4">BrowserStack</dt>
 				<dd></dd>
 			</dl>
 		</div>
@@ -110,7 +110,7 @@ Skill bars aren't all that useful, but I like their look. So here's some things 
 			<dl>
 				<dt data-score="9">Drupal</dt>
 				<dd></dd>
-				<dt data-score="7">Wordpress</dt>
+				<dt data-score="6">Wordpress</dt>
 				<dd></dd>
 				<dt data-score="3">Concrete5</dt>
 				<dd></dd>
