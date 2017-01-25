@@ -14,7 +14,7 @@ baseurl: "" # the subpath of your site, e.g. /blog
 url: "http://albert-yau.com" # the base hostname & protocol for your site
 twitter_username: albertyau
 github_username:  albertyau
-linkedin_url: https://www.linkedin.com/in/albert-yau-8576a831
+linkedin_url: https://www.linkedin.com/in/albert-yau
 
 # Build settings
 markdown: kramdown
