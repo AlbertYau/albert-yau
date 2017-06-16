@@ -1,10 +1,15 @@
 $(document).ready(function() {
 
+	$(".post-content a").each(function() {
+		$(this).attr("target", "_blank");
+	});
+
 	$("#skills dd").each(function() {	
 		for (var i=0; i<10; i++) {
 			$(this).append("<span class='dot'></span");
 		}
 	});
+
 	setTimeout(function() {
 		$("#skills dt").each(function() {
 			var score = $(this).attr("data-score");

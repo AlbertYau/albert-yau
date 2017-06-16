@@ -10,7 +10,7 @@ Hi, I'm Albert.
 
 I'm a web developer, experienced in the spheres of publishing and advertising. I like to sweat the small stuff when it comes to code and design.
 
-Right now I'm building apps, producing rich media, and working on other cool projects at [Candyspace](http://candyspace.com), focused on cross-screen and out-of-home experiences. I do a lot of animation, optimization, and some QA.
+Currently making personal finance tools inviting and accessible for [SmartAsset](https://smartasset.com), implementing features primarily using Javascript, Java, and Groovy. Previously at [Candyspace](http://candyspace.com).
 
 Skill bars aren't all that useful, but I like their look. So here's some things I've worked with recently, ranked by how comfortable I feel with them (`0 dots=fish out of water`, `10 dots=cat on couch`) rather than something as vague as "skill completion".
 
@@ -19,26 +19,28 @@ Skill bars aren't all that useful, but I like their look. So here's some things 
 		<div class="skill">
 			<h4>Tools</h4>
 			<dl>
+				<dt data-score="7">IntelliJ IDEA</dt>
+				<dd></dd>
+				<dt data-score="8">VirtualBox</dt>
+				<dd></dd>
 				<dt data-score="9">OSX Command Line</dt>
 				<dd></dd>
 				<dt data-score="8">Git</dt>
 				<dd></dd>
 				<dt data-score="6">Windows Command Line</dt>
 				<dd></dd>
-				<dt data-score="7">Chrome Dev Tools</dt>
+				<dt data-score="8">Chrome Dev Tools</dt>
 				<dd></dd>
 				<dt data-score="8">Adobe Photoshop</dt>
 				<dd></dd>
 				<dt data-score="9">Sublime Text</dt>
-				<dd></dd>
-				<dt data-score="5">Google Web Designer</dt>
 				<dd></dd>
 			</dl>
 		</div>
 		<div class="skill">
 			<h4>Frameworks</h4>
 			<dl>
-				<dt data-score="8">Angular</dt>
+				<dt data-score="7">Play</dt>
 				<dd></dd>
 				<dt data-score="5">Ruby on Rails</dt>
 				<dd></dd>
@@ -55,30 +57,31 @@ Skill bars aren't all that useful, but I like their look. So here's some things 
 			<dl>
 				<dt data-score="9">Javascript</dt>
 				<dd></dd>
+				<dt data-score="9">HTML</dt>
+				<dd></dd>
+				<dt data-score="9">CSS</dt>
+				<dd></dd>
+				<dt data-score="7">Java</dt>
+				<dd></dd>
+				<dt data-score="6">SASS</dt>
+				<dd></dd>
 				<dt data-score="5">PHP</dt>
 				<dd></dd>
 				<dt data-score="6">Ruby</dt>
 				<dd></dd>
 				<dt data-score="5">C/C++/</dt>
 				<dd></dd>
-				<dt data-score="5">Java</dt>
-				<dd></dd>
-				<dt data-score="9">HTML</dt>
-				<dd></dd>
-				<dt data-score="9">CSS</dt>
-				<dd></dd>
-				<dt data-score="6">SASS</dt>
-				<dd></dd>
+
 			</dl>			
 		</div>
 		<div class="skill">
 			<h4>JS Libraries</h4>
 			<dl>
-				<dt data-score="9">Greensock Animation Platform</dt>
+				<dt data-score="7">Greensock Animation Platform</dt>
 				<dd></dd>
-				<dt data-score="7">jQuery</dt>
-				<dd></dd>
-				<dt data-score="4">Processing</dt>
+				<dt data-score="9">jQuery</dt>
+				<dd></dd>				
+				<dt data-score="6">Highcharts</dt>
 				<dd></dd>
 			</dl>
 		</div>
@@ -119,5 +122,5 @@ Skill bars aren't all that useful, but I like their look. So here's some things 
 	</div>
 </div>
 
-When I'm not coding or fiddling with phones, you'll likely find me moving around outside or playing piano. Thanks for reading!
+When I'm not coding or fiddling with phones, you'll find me jumping around outside or playing piano. Thanks for reading!
 
