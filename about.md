@@ -8,9 +8,9 @@ custom_js: {jquery-2.2.1.min, about}
 
 Hi, I'm Albert.
 
-I'm a web developer, experienced in the spheres of publishing and advertising. I like to sweat the small stuff when it comes to code and design.
+I'm a software engineer, experienced in the spheres of publishing, advertising, and personal finance. I like to sweat the small stuff when it comes to code and design.
 
-Currently making personal finance tools inviting and accessible for [SmartAsset](https://smartasset.com), implementing features primarily using Javascript, Java, and Groovy. Previously at [Candyspace](http://candyspace.com).
+Currently working at [SmartAsset](https://smartasset.com), previously implementing features using Javascript and Java; more recently focused on Python/FastAPI and CI/CD via Terraform + Ansible. I have transitioned over time to the backend and building infrastructure. Previously at [Candyspace](http://candyspace.com).
 
 Skill bars aren't all that useful, but I like their look. So here's some things I've worked with recently, ranked by how comfortable I feel with them (`0 dots=fish out of water`, `10 dots=cat on couch`) rather than something as vague as "skill completion".
 

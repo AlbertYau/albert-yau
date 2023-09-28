@@ -56,7 +56,7 @@
     @include media-query($on-palm) {
         position: absolute;
         top: 9px;
-        right: $spacing-unit / 2;
+        right: $spacing-unit * 0.5;
         background-color: $background-color;
         border: 1px solid $grey-color-light;
         border-radius: 5px;
@@ -128,14 +128,14 @@
 .footer-col-wrapper {
     font-size: 15px;
     color: $grey-color;
-    margin-left: -$spacing-unit / 2;
+    margin-left: -calc($spacing-unit * 0.5);
     @extend %clearfix;
 }
 
 .footer-col {
     float: left;
-    margin-bottom: $spacing-unit / 2;
-    padding-left: $spacing-unit / 2;
+    margin-bottom: $spacing-unit * 0.5;
+    padding-left: $spacing-unit * 0.5;
 }
 
 .footer-col-1 {
@@ -197,7 +197,7 @@
             margin-bottom: 0;
         }
         > .post-meta {
-            margin-bottom: $spacing-unit/2;
+            margin-bottom: $spacing-unit * 0.5;
         }
     }
 }
@@ -233,7 +233,7 @@
 }
 
 .post-content {
-    margin-bottom: $spacing-unit/2;
+    margin-bottom: $spacing-unit * 0.5;
 
     h2 {
         font-size: 32px;

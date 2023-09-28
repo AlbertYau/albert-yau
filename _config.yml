@@ -22,6 +22,6 @@ highlighter: rouge
 
 permalink: pretty
 
-gems: [jekyll-paginate]
+plugins: [jekyll-paginate]
 
 paginate: 5
