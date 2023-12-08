@@ -2,6 +2,7 @@
 layout: page
 title: About
 permalink: /about/
+menu_include: true
 custom_css: about
 custom_js: {jquery-2.2.1.min, about}
 ---
@@ -71,7 +72,6 @@ Skill bars aren't all that useful, but I like their look. So here's some things 
 				<dd></dd>
 				<dt data-score="5">C/C++/</dt>
 				<dd></dd>
-
 			</dl>			
 		</div>
 		<div class="skill">

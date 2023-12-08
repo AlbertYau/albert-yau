@@ -2,6 +2,7 @@
 layout: page
 title: Projects
 permalink: /projects/
+menu_include: true
 ---
 
 Here are some of my side projects.
