@@ -3,7 +3,8 @@ $(document).ready(function() {
 	let targetWeight = $('#targetWeight').val()
 	let availablePlates = []
 
-	
+	retrieveValsAndTriggerCalc()
+
 	$('#dipWeightForm input').on('change', retrieveValsAndTriggerCalc)
 	$('#dipWeightForm').on('submit', function(e) {
 		e.preventDefault()
@@ -12,10 +13,10 @@ $(document).ready(function() {
 
 	function retrieveValsAndTriggerCalc() {
 		targetWeight = $('#targetWeight').val()
-		availablePlates = $('#availableWeights').val()
+		let availablePlatesStr = $('#availableWeights').val()
 		
-		if (targetWeight != '' && availablePlates != '') {
-			availablePlates = availablePlates.replace(' ', '').split(',').map(Number)
+		if (targetWeight != '' && availablePlatesStr != '') {
+			availablePlates = availablePlatesStr.replace(' ', '').split(',').map(Number)
 			calc()
 		}
 	}
@@ -26,128 +27,176 @@ $(document).ready(function() {
 		console.log('Available Plates: ', availablePlates)
 
 		let dipPlates = {}
-		let remainingWeight = targetWeight
+		let remainingWeight = parseInt(targetWeight)
 		let maxPlates = 8
 		availablePlates.sort((a,b) => b-a)
+		let allCombinationsSet = new Set()
 
-		considerPlate(0)
+		getPlateCombinations(availablePlates, remainingWeight, [])
 
-		function considerPlate(index) {
-			let plate = availablePlates[index]
+		let allCombinations = Array.from(allCombinationsSet).map(JSON.parse)
+		let sortedAllCombinations = []
+		for (let combination of allCombinations) {
+			sortedAllCombinations.push(combination.sort((a,b) => b-a))
+		}
+		
+		// Note: JSON.stringify doesn't preserve order, which makes a single Set of stringified arrays unreliable. 
+		// Therefore, we attempt to dedupe the entire arra by converting it to a Set and back.
+		let uniqueCombinations = Array.from(new Set(sortedAllCombinations.map(JSON.stringify))).map(JSON.parse).sort((a,b) => a.length - b.length)
+		
+		console.log('allCombinationsSet:', allCombinationsSet)
+		console.log('sortedAllCombinations:', sortedAllCombinations)
+		console.log('uniqueCombinations:', uniqueCombinations)
 
-			console.log('considerPlate | index: %s | plate: %s | remainingWeight: %s', index, plate, remainingWeight)
-			// console.log('dipPlates:', dipPlates)
+		let finalPlateLayouts = getFinalPlateLayout(uniqueCombinations)
+		console.log('finalPlateLayouts:', finalPlateLayouts)
 
-			if (index > availablePlates.length) 
-				console.log('Stopping calculation due to overindex')
+		function getFinalPlateLayout(combinations) {
+			let finalLayouts = []
 
-			// If current plate is too big, skip
-			if (plate > remainingWeight) {
-				considerPlate(index + 1)
-			}
-			// If current plate is just right, use it if it's the only single plate. Otherwise skip
-			else if (plate == remainingWeight) {
-				if (Object.keys(dipPlates).length === 0) {
-					dipPlates[plate] = 1
-					subtractWeight(plate)
+			// By order of total number of plates, consider each candidate configuration to see if it's balanced and has correct sum (just to be safe)
+			for (let combination of combinations) {
+				// If we have two final selections already, don't continue
+				if (finalLayouts.length >= 2) break
+
+				let sum = 0
+				sum = combination.reduce((a,b) => a+b, sum)
+
+				console.log('combination:', combination)
+				console.log('sum:', sum)
+
+				// If sum is incorrect for whatever reason, or we are beyond reasonable max plates, disqualify this combination
+				if (sum != targetWeight || combination.length > maxPlates) continue
+
+				// Balancing the combination will be different depending on whether it's an odd or even number
+				if (combination.length === 1) {
+					finalLayouts.push(combination)
+				}
+				else if (combination.length % 2 === 1) {
+					// An odd array of unique elements is not balanced
+					if (combination.every(isUnique)) continue
+
+					// Try moving the largest plate to the middle
+					let balancedCombination = [...combination]
+					let first = balancedCombination.shift()
+					balancedCombination.splice(balancedCombination.length/2, 0, first)
+					console.log('balancedCombination:', balancedCombination)
+
+					let isBalanced = (balancedCombination.slice(0, balancedCombination.length/2).reduce((a,b) => a+b) ===
+										balancedCombination.slice(balancedCombination.length/2 + 1, balancedCombination.length).reduce((a,b) => a+b))
+
+					if (isBalanced) finalLayouts.push(balancedCombination)
 				}
 				else {
-					considerPlate(index + 1)
+					// Disqualify if the heaviest weight has an odd count
+					if (combination.filter(a => a == combination[0]).length % 2 === 1) continue	
+
+					// If all the values are the same, this can be considered a final candidate
+					if (combination.every(val => val === combination[0])) {
+						finalLayouts.push(combination)
+					}
+					else {
+						// Try moving the largest plates to the middle
+						let balancedCombination = [...combination]
+						let first = balancedCombination[0]
+						let heaviestPlates = []
+						while (balancedCombination.indexOf(first) != -1) {
+							heaviestPlates.push(balancedCombination.shift())
+						}
+
+						balancedCombination.splice(balancedCombination.length / 2, 0, ...heaviestPlates)
+
+						let isBalanced = (balancedCombination.slice(0, balancedCombination.length/2).reduce((a,b) => a+b) ===
+											balancedCombination.slice(balancedCombination.length/2, balancedCombination.length).reduce((a,b) => a+b))
+										
+						if (isBalanced) finalLayouts.push(balancedCombination)
+					} 					
 				}
 			}
-			// If current plate is smaller, see what remains
-			else if (plate < remainingWeight) { 
-				let plateQuotient = remainingWeight / plate
-				let platesToAdd = Math.floor(plateQuotient)
 
-				console.info(plateQuotient, platesToAdd)
 
-				// If current plate can go evenly into remaining weight, immediately use it
-				if (plateQuotient % 1 === 0 && platesToAdd <= maxPlates) {
-					dipPlates[plate] = platesToAdd
-					subtractWeight(plate * platesToAdd)
+			return finalLayouts
+		}
+
+		function isUnique(value, index, array) {
+			return array.indexOf(value) === array.lastIndexOf(value)
+		}
+
+		// Main brute force algo
+		function getPlateCombinations(plates, weightLeft, currentCombination) {
+			console.log('===iterativeGetPlateCombinations===')
+			console.log('plates:', plates)
+			console.log('weightLeft:', weightLeft)
+			console.log('currentCombination:', currentCombination)
+
+			if (weightLeft <= 0 || plates.length === 0) {
+				allCombinationsSet.add(JSON.stringify(currentCombination))
+				return
+			}
+
+			for (let plate of plates) {
+				console.log('plate:', plate)
+
+				if (plate < weightLeft) {
+					let plateQuotient = Math.floor(weightLeft / plate)
+					let remainder = weightLeft % plate
+					
+					console.log('plateQuotient:', plateQuotient)
+					console.log('remainder:', remainder)
+
+
+					if (plates.length > 1) {
+						for (let i = 1; i <= plateQuotient; i++) {
+							let newWeightLeft = weightLeft - (i * plate)
+							let newCurrentCombination = [...currentCombination]
+							let newPlates = [...plates]
+							newPlates.shift()
+							
+							for (let j = 0; j < i; j++) {
+								newCurrentCombination.push(plate)
+							}
+	
+							getPlateCombinations(newPlates, newWeightLeft, newCurrentCombination)						
+						}
+					}
+					else {
+						weightLeft = weightLeft - (plateQuotient * plate)
+						let newCurrentCombination = [...currentCombination]
+
+						for (let j = 0; j < plateQuotient; j++) {
+							newCurrentCombination.push(plate)
+						}
+						allCombinationsSet.add(JSON.stringify(newCurrentCombination))
+					}
 				}
-				// If current plate is the first single plate, that will result in an even amount afterwards, then use it
-				else if (!Object.values(dipPlates).includes(1) && ((remainingWeight - plate) % 2 == 0) && 
-					((remainingWeight / availablePlates[index + 1] % 1 != 0) && ((remainingWeight / availablePlates[index + 1] <= maxPlates)))) {
-					dipPlates[plate] = 1
-					subtractWeight(plate)
-					considerPlate(index + 1)
-				}
-				// If the current plate can be used in an even amount, resulting in an even amount afterwards, then use it
-				else if (platesToAdd % 2 == 0 && ((remainingWeight - (platesToAdd * plate)) % 2 == 0) && platesToAdd <= maxPlates) {
-					dipPlates[plate] = platesToAdd
-					subtractWeight(platesToAdd * plate)
-					considerPlate(index + 1)
-				}
-				else {
-					considerPlate(index + 1)
+				else if (plate === weightLeft) {
+					let newCurrentCombination = [...currentCombination]
+					newCurrentCombination.push(plate)
+					allCombinationsSet.add(JSON.stringify(newCurrentCombination))
 				}
 			}
 		}
-				
-		function subtractWeight(amount) {
-			remainingWeight -= amount
-			console.log('Subtracting %s from weight. Remaining weight: %s', amount, remainingWeight)
-		}
-
-		// Construct final array
-		let keys = Object.keys(dipPlates).sort(((a,b) => b-a))
-		let finalPlateLayout = []
-		keys.forEach(function(key, index) {
-			if (index === 0) {
-				for (let i = 0; i < dipPlates[key]; i++) finalPlateLayout.push(key)
-			}
-			// In an unlikely case where there are an even number of primary plates but an odd number of a secondary plate, we may have to move a secondary plate to the center to maintain balance
-			// Note: This is extremely hacky and could probably be replaced with a general balancing function
-			else if (index === 1 && dipPlates[keys[0]] % 2 === 0 && dipPlates[key] % 2 === 1) {		
-				finalPlateLayout.splice(finalPlateLayout.length / 2, 0, key)
-
-				for (let i = 0; i < dipPlates[key] - 1; i++) {
-					if (i % 2 === 1) {
-						finalPlateLayout.unshift(key)
-					}
-					else { 
-						finalPlateLayout.push(key)
-					}
-				}
-			}
-			else {
-				for (let i = 0; i < dipPlates[key]; i++) {
-					if (i % 2 === 1) {
-						finalPlateLayout.unshift(key)
-					}
-					else { 
-						finalPlateLayout.push(key)
-					}
-				}
-			}
-		})
-
-
+		
 		let outputStr = ''
 
-		if (Object.keys(dipPlates).length === 0) {
+		if (finalPlateLayouts.length === 0) {
 			outputStr += 'Unable to exactly reach target weight reasonably. Please try a different target weight or change / add to the available weights.'
 		}
-		else {
-			outputStr += '<h4>Weight amounts:</h4><p>'
-			keys.forEach(function(key, index) {
-				outputStr += '<div>' + key + ': ' + dipPlates[key] + 'x</div>'
-			})
-			
-			outputStr += '</p><h4>Visualization:</h4>'
-			finalPlateLayout.forEach(function(plate) {
-				let transformedPlateHeight = 30 + plate * 2.5
-				outputStr += '<div class ="plate" style="height:' + transformedPlateHeight + 'px;line-height:' + transformedPlateHeight + 'px;">' + plate + '</div>'
+		else {			
+			outputStr += '</p><h4>Plate Layout:</h4>'
+			finalPlateLayouts.forEach(function(layout, index) {
+				if (index > 0) outputStr += '<br><br><h4>Alternative:</h4>'
+
+				for (let plate of layout) {
+					let transformedPlateHeight = 30 + plate * 2.5
+					outputStr += '<div class ="plate" style="height:' + transformedPlateHeight + 'px;line-height:' + transformedPlateHeight + 'px;">' + plate + '</div>'
+				}
 			})
 		}
 
 		$('#result').empty()
 		$('#result').append(outputStr)
 
-		console.log('dipPlates:', dipPlates)
-		console.log('finalPlateLayout:', finalPlateLayout)
 		console.groupEnd();
 	}
 });
