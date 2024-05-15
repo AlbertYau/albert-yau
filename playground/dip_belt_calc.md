@@ -66,8 +66,6 @@ Use the same weight unit for both fields.
 
 ---
 
-# Show / Hide Details
-
 # Notes
 
 * While decimal values e.g. 2.5 for weight can technically be inputted, this has not really been tested.
