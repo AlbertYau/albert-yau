@@ -180,7 +180,7 @@ $(document).ready(function() {
 		let outputStr = ''
 
 		if (finalPlateLayouts.length === 0) {
-			outputStr += 'Unable to exactly reach target weight reasonably. Please try a different target weight or change / add to the available weights.'
+			outputStr += 'Unable to reach target weight. Please try a different target weight or change the available weights.'
 		}
 		else {			
 			outputStr += '</p><h4>Plate Layout:</h4>'

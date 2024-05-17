@@ -33,16 +33,26 @@ permalink: /playground/dip-belt-calculator
     #result {
         margin-top: 10px;
         padding-top: 10px;
-        border-top: 1p solid #ccc;
-        min-height: 200px;
+        min-height: 150px;
     }
 
     .plate {
         text-align: center;
-        border: 1px solid #333;
+        border: 1px solid #6f6f6f;
         display: inline-block;
         font-size: 14px;
         width: 23px;
+        background-color: #333;
+        color: #fff;
+        border-radius: 5px;
+    }
+
+    .plate + .plate {
+        border-left: none;
+    }
+
+    img {
+        max-width: 350px;
     }
 </style>
 
@@ -68,11 +78,13 @@ Use the same weight unit for both fields.
 
 # Notes
 
-* While decimal values e.g. 2.5 for weight can technically be inputted, this has not really been tested.
+* While decimal values e.g. `2.5 `for weight can technically be inputted, this has not really been tested.
 * The algorithm prefers putting the heaviest weight(s) in the center, while using as few plates as possible, and the layout must be balanced.
-* More complicated configurations such as even distribution (e.g. 15-10-15-10-15) or heaviest plates outside (e.g. 45-15-45) are not currently supported.
+* More unusual configurations such as even distribution (e.g. `15-10-15-10-15`) or heaviest plates outside (e.g. `45-15-45`) are not currently supported.
 
 # Context
+
+![Dip Belt](../assets/dip_belt.jpg)
 
 A dip belt is commonly used to add weight to pull-ups and dips, which has a chain to put weights on – such as plates or a kettlebell. This calculator is meant to determine the optimal plate layout to put on the dip belt as you progress higher.
 
@@ -80,7 +92,7 @@ The main difference between a barbell and dip belt is that a standard barbell by
 
 For a dip belt, the preference is to use the heaviest plates available that are compatible with the target weight, and to center the heaviest plate(s) for stability. Smaller plates should then be placed evenly outwards. 
 
-One issue with dip belts is that increasing the weight progressively requires new weight configurations. For example, if you go from 25lb to 30lbs, you may go from one 25lb plate, to three 10lb plates, or two 15lb plates. This all depends on what weights are available to you.
+One issue with dip belts is that increasing the weight progressively requires new weight configurations. For example, if you go from 25lb to 30lbs, you may go from one 25lb plate, to three 10lb plates, or two 15lb plates. This all depends on what weights are available.
 
 If you are unable to get a good configuration for a target weight, then you can use a smaller target with higher reps (while keeping reps within ideal hypertrophy range), or try going higher.
 
@@ -90,7 +102,7 @@ Also, for higher weights in the 100-200 range, viable configurations (with an am
 
 The usefulness of this calculator is debatable, since most people other than powerlifters probably wouldn't think twice about what weights to put on a dip belt or barbell. 
 
-However, I became interested in this problem from a programming perspective about half a year ago, when I got into weighted dips and wanted to make gradual progress.
+However, I became interested in this problem from a programming perspective about half a year ago, when I got into weighted dips and wanted to make gradual progress. I used Javascript for convenience.
 
 After getting inconsistent results with initial experiments, I realized that this was a variant of the [coin change problem](https://en.wikipedia.org/wiki/Change-making_problem), which has many example solutions out there.
 
