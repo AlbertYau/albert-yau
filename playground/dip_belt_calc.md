@@ -78,7 +78,7 @@ Use the same weight unit for both fields.
 
 # Notes
 
-* While decimal values e.g. `2.5 `for weight can technically be inputted, this has not really been tested.
+* While decimal values e.g. `2.5` for weight can technically be inputted and be factored in due to JS's lazy variables, this has not been tested.
 * The algorithm prefers putting the heaviest weight(s) in the center, while using as few plates as possible, and the layout must be balanced.
 * More unusual configurations such as even distribution (e.g. `15-10-15-10-15`) or heaviest plates outside (e.g. `45-15-45`) are not currently supported.
 
