@@ -52,7 +52,7 @@ permalink: /playground/dip-belt-calculator
     }
 
     img {
-        max-width: 350px;
+        max-width: 450px;
     }
 </style>
 
