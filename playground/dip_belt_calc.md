@@ -2,6 +2,7 @@
 layout: playground
 title: Dip Belt Calculator
 permalink: /playground/dip-belt-calculator
+excerpt: A calculator to determine what weight plates to put on a dip belt, can be used for calisthenics progression.
 
 ---
 
@@ -94,7 +95,7 @@ For a dip belt, the preference is to use the heaviest plates available that are 
 
 One issue with dip belts is that increasing the weight progressively requires new weight configurations. For example, if you go from 25lb to 30lbs, you may go from one 25lb plate, to three 10lb plates, or two 15lb plates. This all depends on what weights are available.
 
-If you are unable to get a good configuration for a target weight, then you can use a smaller target with higher reps (while keeping reps within ideal hypertrophy range), or try going higher.
+If you are unable to get a good configuration for a target weight using the calculator, then you can use a smaller target with higher reps (while keeping reps within ideal hypertrophy range), or try going higher.
 
 Also, for higher weights in the 100-200 range, viable configurations (with an amount of plates that will actually fit on a belt) become rare. However, at this range it's worth questioning how much further you want to go with weight, due to the increased risk of injury. It might make more sense to try different variations of the exercise or a barbell version that targets similar muscles, instead of continuing to increase weight on a dip belt.
 
@@ -111,6 +112,8 @@ However, the dip belt problem had an important distinction from the coin change 
 The current solution is brute force and pretty inefficient, where it considers every possible combination of every available plate that add up to the target weight, and then de-duplicates the combinations before attempting to find the most optimal combinations. But it works for most cases I've tried.
 
 I have decided to publish this now despite the lack of performance optimization / polish, because this project has been on and off for too long.
+
+*Last updated:* May 2024
 
 <script src='/js/jquery-2.2.1.min.js' type="text/javascript"></script>
 <script src='/js/dip_belt_calc.js' type="text/javascript"></script>
