@@ -5,7 +5,6 @@ $(document).ready(function() {
 
 	retrieveValsAndTriggerCalc()
 
-	$('#dipWeightForm input').on('change', retrieveValsAndTriggerCalc)
 	$('#dipWeightForm').on('submit', function(e) {
 		e.preventDefault()
 		retrieveValsAndTriggerCalc()
@@ -128,7 +127,10 @@ $(document).ready(function() {
 			console.log('plates:', plates)
 			console.log('weightLeft:', weightLeft)
 			console.log('currentCombination:', currentCombination)
-
+			
+			// Do not continue with any combinations that are over max plates
+			if (currentCombination.length > maxPlates) return
+			
 			if (weightLeft <= 0 || plates.length === 0) {
 				allCombinationsSet.add(JSON.stringify(currentCombination))
 				return
@@ -163,10 +165,16 @@ $(document).ready(function() {
 						weightLeft = weightLeft - (plateQuotient * plate)
 						let newCurrentCombination = [...currentCombination]
 
-						for (let j = 0; j < plateQuotient; j++) {
-							newCurrentCombination.push(plate)
+						// Do not continue with any combinations that are over max plates
+						if ((newCurrentCombination.length + plateQuotient) > maxPlates) {
+							break
 						}
-						allCombinationsSet.add(JSON.stringify(newCurrentCombination))
+						else {
+							for (let j = 0; j < plateQuotient; j++) {
+								newCurrentCombination.push(plate)
+							}
+							allCombinationsSet.add(JSON.stringify(newCurrentCombination))
+						}
 					}
 				}
 				else if (plate === weightLeft) {
@@ -180,7 +188,7 @@ $(document).ready(function() {
 		let outputStr = ''
 
 		if (finalPlateLayouts.length === 0) {
-			outputStr += 'Unable to reach target weight. Please try a different target weight or change the available weights.'
+			outputStr += 'Unable to reach target weight in a balanced configuration. Please try a different target weight or change the available weights.'
 		}
 		else {			
 			outputStr += '</p><h4>Plate Layout:</h4>'
