@@ -2,7 +2,7 @@
 layout: playground
 title: Dip Belt Calculator
 permalink: /playground/dip-belt-calculator
-excerpt: A calculator to determine what weight plates to put on a dip belt, can be used for calisthenics progression.
+excerpt: A calculator to determine what weight plates to put on a dip belt, useful for calisthenics progression.
 
 ---
 
@@ -57,9 +57,9 @@ excerpt: A calculator to determine what weight plates to put on a dip belt, can 
     }
 </style>
 
-Input your desired **Target Weight** and **Available Weights**, then click **Submit**. 
+This tool determines what weight plates to put on a dip belt to reach a target weight, while staying balanced. This is helpful for calisthenics progression.
 
-Use the same weight unit for both fields.
+Input your desired **Target Weight** and **Available Weights**, then click **Submit**. Use the same weight unit for both fields.
 
 <form id='dipWeightForm'>
     <label for='targetWeight'>Target Weight</label>
