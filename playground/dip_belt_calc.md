@@ -113,7 +113,7 @@ The current solution is brute force and pretty inefficient, where it considers e
 
 I have decided to publish this now despite the lack of performance optimization / polish, because this project has been on and off for too long.
 
-*Last updated:* May 2024
+*Last updated:* June 2024
 
 <script src='/js/jquery-2.2.1.min.js' type="text/javascript"></script>
 <script src='/js/dip_belt_calc.js' type="text/javascript"></script>
