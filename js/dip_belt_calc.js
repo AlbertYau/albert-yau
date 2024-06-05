@@ -95,20 +95,44 @@ $(document).ready(function() {
 						finalLayouts.push(combination)
 					}
 					else {
-						// Try moving the largest plates to the middle
-						let balancedCombination = [...combination]
-						let first = balancedCombination[0]
-						let heaviestPlates = []
-						while (balancedCombination.indexOf(first) != -1) {
-							heaviestPlates.push(balancedCombination.shift())
+						// For a case where there are multiple even sets of plates, arrange the plates centrally and use it
+						const counts = {}
+						let allEven = true
+						for (const num of combination) {
+							counts[num] = counts[num] ? counts[num] + 1 : 1
 						}
+						for (const [key, value] of Object.entries(counts)) {
+							if (value % 2 === 1) allEven = false
+						}
+						if (allEven) {
+							let balancedCombination = []
+							let sideSelector = true
+							for (const [key, value] of Object.entries(counts).reverse()) {
+								for (let i = 0; i < value; i++) {
+									if (sideSelector) balancedCombination.push(key)
+									else balancedCombination.unshift(key)
+									sideSelector = !sideSelector
+								}	
+							}
 
-						balancedCombination.splice(balancedCombination.length / 2, 0, ...heaviestPlates)
+							finalLayouts.push(balancedCombination)
+						}
+						else {
+							// Try moving the largest plates to the middle
+							let balancedCombination = [...combination]
+							let first = balancedCombination[0]
+							let heaviestPlates = []
+							while (balancedCombination.indexOf(first) != -1) {
+								heaviestPlates.push(balancedCombination.shift())
+							}
 
-						let isBalanced = (balancedCombination.slice(0, balancedCombination.length/2).reduce((a,b) => a+b) ===
-											balancedCombination.slice(balancedCombination.length/2, balancedCombination.length).reduce((a,b) => a+b))
-										
-						if (isBalanced) finalLayouts.push(balancedCombination)
+							balancedCombination.splice(balancedCombination.length / 2, 0, ...heaviestPlates)
+
+							let isBalanced = (balancedCombination.slice(0, balancedCombination.length/2).reduce((a,b) => a+b) ===
+												balancedCombination.slice(balancedCombination.length/2, balancedCombination.length).reduce((a,b) => a+b))
+											
+							if (isBalanced) finalLayouts.push(balancedCombination)
+						}
 					} 					
 				}
 			}
