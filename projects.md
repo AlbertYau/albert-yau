@@ -13,5 +13,5 @@ I made this Pebble Time watchface, mostly for personal use. [Source](https://git
 [Geometro](http://albertyau.github.io/geometro/):
 Random shape generator with Processing.js.
 
-[Dip Belt Calculator](http://albert-yau.com/playground/dip-belt-calculator):
+[Dip Belt Calculator](https://albert-yau.com/playground/dip-belt-calculator):
 A calculator that generates optimal weight configurations for use on a weight-training dip belt. 
